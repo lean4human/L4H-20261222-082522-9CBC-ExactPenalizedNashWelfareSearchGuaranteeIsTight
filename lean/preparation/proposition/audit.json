@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At count one the second term is penalty minus one, at most the reciprocal up to the golden ratio. At the omission threshold the denominator is one divided by the count, hence positive.",
+      "clause": "source-claim",
+      "conclusion": "The two finite paths describe local search and completion. Rotation sends a bundle to its envier, giving a good requires absence of cycles and an unenvied recipient. The full final assignment violates the specified factor.",
+      "definitions": "Partial assignment uses a pool option. The product divides each value by the penalty raised to size minus one. Updating one good implements each permitted operation.",
+      "dependencies": "Algorithm 1 on page 6 and Algorithm 2 on page 8 match the two transition systems. Theorem 3.4 omits the second term only strictly above the threshold. Appendix B proves both cases.",
+      "hypotheses": "The starting singleton is positive and maximizes the unpenalized product among singletons. Strict product improvement preserves positivity. The stopping allocation excludes every improving move.",
+      "nonvacuity": "The first family on page 29 finishes with no pool. The second starts at a local optimum and gives the recipient the last good when the other agent still values that bundle at one.",
+      "quantifiers": "The penalty ranges strictly above one through the golden ratio, the count starts at one, and each strictly larger factor calls for some two-agent instance and execution.",
+      "scope_and_credit": "The conclusion refers to the two mechanisms in Proposition B.1. This is an existential tightness statement over values, with no complexity assertion. The source proof and both descriptions preserve the maximum singleton start.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a0a18e8d7cd06f469379db9fd88783474ad956b0375131ac982eb3ab25d84d8b",
+  "repository": "lean4human/L4H-20261222-082522-9CBC-ExactPenalizedNashWelfareSearchGuaranteeIsTight",
+  "reviewer_operation": "site-review-L9h64F2qjXLGEYefnlq51Ol1yk1xVtRnw1T1eJUSHXI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The penalty ranges strictly above one through the golden ratio, the count starts at one, and each strictly larger factor calls for some two-agent instance and execution. Partial assignment uses a pool option. The product divides each value by the penalty raised to size minus one. Updating one good implements each permitted operation. The starting singleton is positive and maximizes the unpenalized product among singletons. Strict product improvement preserves positivity. The stopping allocation excludes every improving move. The two finite paths describe local search and completion. Rotation sends a bundle to its envier, giving a good requires absence of cycles and an unenvied recipient. The full final assignment violates the specified factor.",
+  "source_digest": "5192ffcbc1f730e03626695a45377da129a1336c1f4f2be6e12bbf1efc2671bb",
+  "target_id": "proposition"
+}
