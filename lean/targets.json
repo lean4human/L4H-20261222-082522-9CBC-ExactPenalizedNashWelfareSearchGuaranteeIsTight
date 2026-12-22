@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "29a6501e71caa8ff0cfd8b8841e802a5a9d8fe20fdc1fc0af6dfb6b34e1a47b4",
-      "source": {
-        "revision": "20de43b67d0567e45312b6474bd8747bc8d3a22f",
-        "path": "README.md",
-        "sha256": "5192ffcbc1f730e03626695a45377da129a1336c1f4f2be6e12bbf1efc2671bb",
-        "authors": [
-          "Georgios Amanatidis",
-          "Anna Korfiati",
-          "Spyridon Matiatos",
-          "Alexandros A. Voudouris"
-        ],
-        "locator": "Page 24, Section 6, Conclusion, third paragraph, fourth sentence, examples of Appendix B showing two sources of loss in the guarantees of the exact penalized Nash welfare search",
-        "prior_credit": "Georgios Amanatidis, Anna Korfiati, Spyridon Matiatos and Alexandros A. Voudouris prove the result as Proposition B.1 of the selected edition with two families of two-agent instances, one for untouched bundles when the penalty is at most the balancing value and one for touched bundles when it is at least that value, and refer to these examples in Section 6. The guarantee shown to be tight is Theorem 3.4 of the edition, and the completion step is the envy-cycle elimination algorithm of Richard J. Lipton, Evangelos Markakis, Elchanan Mossel and Amin Saberi."
-      },
       "reading": {
         "en": {
           "statement": "For every penalty $\\gamma$ with $1<\\gamma\\le\\varphi=(1+\\sqrt5)/2$, every integer $k\\ge 1$ and every $\\alpha>g_k(\\gamma)$, where $g_k(\\gamma)=\\min\\{1/\\gamma,\\,k(\\gamma-1)/(k-(k-1)\\gamma)\\}$ is the guarantee of Theorem 3.4 and the second term is omitted when $\\gamma>(k+1)/k$, there exist an instance with two agents and nonnegative additive valuations and an execution of the exact penalized Nash welfare search (Algorithm 2) with penalty $\\gamma$, starting from a singleton allocation of maximum Nash welfare, whose output allocation is not $\\alpha$-EF$k$X.",
@@ -38,7 +23,46 @@
           "title": "精确惩罚纳什福利搜索对去掉任意若干物品无嫉妒的保证的紧性",
           "value": "该结果表明定理 3.4 对精确惩罚纳什福利搜索的分析对任何惩罚参数都无法改进：在平衡值以下由未被触及的份额限制保证，在其以上由被触及的份额限制保证。因此平衡值是该算法的最佳惩罚参数，而该版本的结论指出改进的方向是对被触及份额给出更强的界。否证将与该版本的命题 B.1 相矛盾。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "For removal number one the guarantee is the penalty minus one, the factor of envy-freeness up to any good in Theorem 3.4, and at the golden ratio it equals one over the penalty. When the penalty exceeds one plus the reciprocal of the removal number, only the touched-bundle term one over the penalty remains. Bundles with at most the removal number of goods are compared after removing all their goods.",
+        "correspondence": {
+          "conclusion": "There are two agents, some number of goods and nonnegative real values, a positive singleton allocation of maximum Nash welfare, a chain of improving permitted operations from it to a local optimum, and a chain of envy-cycle elimination steps from that optimum to a complete allocation that fails the approximate notion with the given factor and removal number.",
+          "correspondence": "Partial allocations are maps from goods to an agent or to the pool, so bundles are disjoint, and complete allocations send no good to the pool. The penalized Nash welfare, the three permitted operations with their size conditions and the strict increase follow Section 3.1; for positive allocations a strict increase is the same as a multiplicative change above one in equations one to three. Algorithm 2 may perform any improving operation in any order, which the reflexive transitive closure of improving steps captures, and it stops exactly at a local optimum. A directed cycle of the envy graph through distinct agents corresponds to a cyclic permutation whose new owner of each moved bundle envied its previous owner, and the steps rotate only while the pool is nonempty and allocate only to a source once no cycle remains, as in Algorithm 1. A positive singleton allocation of maximum Nash welfare is a valid start for Algorithm 2, which begins from a matching of positive values. The guarantee function equals the minimum of Theorem 3.4 and, for removal number one, the factor of envy-freeness up to any good, since the penalty is at most the golden ratio. Allowing every factor above the guarantee, also above one, adds nothing, since failing a smaller factor implies failing a larger one.",
+          "definitions": "goodsValue sums the values of a set of goods for one agent. partBundle sends a partial allocation, given as a map from goods to an agent or to the pool, and an agent to the goods mapped to that agent. nashProduct multiplies the bundle values, and penalizedNashWelfare divides each bundle value by the penalty raised to the bundle size minus one before multiplying. IsSingletonAllocation says that every agent holds exactly one good, and IsMaxNashSingleton adds that no singleton allocation has a larger product. IsPermittedOperation lists Add, Drop and Move, the last two only from bundles with at least two goods and Move only to another agent, and IsImprovingStep also requires a strict increase of the penalized Nash welfare. IsLocalOptimum asks for positive bundle values and no improving step. Envies compares the value of an agent for her own bundle with her value for another bundle. IsEnvyCycleRotation is a cyclic permutation that hands each moved bundle to an agent who envies its holder, and IsSource is an agent whom nobody envies. IsECEStep requires a nonempty pool and either applies such a rotation or, when none exists, gives a pool good to a source. IsApproxEFkX with a factor and a removal number compares the own bundle with the factor times the rest of another bundle after removing any set of the prescribed size. pnwGuarantee is the guarantee of Theorem 3.4.",
+          "hypotheses": "The penalty is above one and at most the golden ratio, the removal number is at least one, and the factor exceeds the guarantee of Theorem 3.4, the minimum of one over the penalty and the untouched-bundle term, with that term omitted when the penalty exceeds one plus the reciprocal of the removal number.",
+          "reviewer": "site-review-L9h64F2qjXLGEYefnlq51Ol1yk1xVtRnw1T1eJUSHXI",
+          "scope": "Every penalty above one and at most the golden ratio, every removal number from one on and every factor above the guarantee of Theorem 3.4, with two-agent instances, as in Proposition B.1 of the edition.",
+          "source_statement": "Page 24, Section 6, Conclusion, third paragraph, fourth sentence, examples of Appendix B showing two sources of loss in the guarantees of the exact penalized Nash welfare search: The examples in Appendix B identify two sources of loss in the guarantees of the exact penalized Nash welfare search"
+        },
+        "dependencies": "Mathlib with file-scope definitions of partial allocations as maps from goods to an agent or to the pool, bundle values, Nash welfare and penalized Nash welfare, the permitted local operations and improving steps, local optima, envy, rotations along envy cycles, sources, steps of envy-cycle elimination, approximate envy-freeness up to any given number of goods and the guarantee of Theorem 3.4, using Equiv.Perm.IsCycle and Relation.ReflTransGen from Mathlib.",
+        "domains": "The penalty and the factor are real numbers, the removal number is a positive natural number, the instance has two agents and any natural number of goods, valuations are nonnegative real numbers, and allocations send each good to an agent or to the pool.",
+        "evidence": {
+          "audit_sha256": "0905dd413c932a7a9ca8846b067a8aa233e70046912cac3b13f987e28a98b041",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a0a18e8d7cd06f469379db9fd88783474ad956b0375131ac982eb3ab25d84d8b"
+        },
+        "nonvacuity": "The claim is sharp: by Theorem 3.4 every execution on every positive-matching instance attains the guarantee, so the statement would be false for factors at or below it. The relations are not empty: a Lean check with the same definitions confirms that swapping the bundles of two agents who envy each other is a rotation along an envy cycle that gives each agent the bundle she envied, and that giving a pool good to an unenvied agent is an elimination step when the envy graph has no cycle. Proposition B.1 supplies the two families of witnesses.",
+        "preparer": "site-publication-20de43b67d0567e45312b6474bd8747bc8d3a22f",
+        "reviewer": "site-review-L9h64F2qjXLGEYefnlq51Ol1yk1xVtRnw1T1eJUSHXI",
+        "source_sha256": "5192ffcbc1f730e03626695a45377da129a1336c1f4f2be6e12bbf1efc2671bb",
+        "target_digest": "29a6501e71caa8ff0cfd8b8841e802a5a9d8fe20fdc1fc0af6dfb6b34e1a47b4"
+      },
+      "source": {
+        "authors": [
+          "Georgios Amanatidis",
+          "Anna Korfiati",
+          "Spyridon Matiatos",
+          "Alexandros A. Voudouris"
+        ],
+        "locator": "Page 24, Section 6, Conclusion, third paragraph, fourth sentence, examples of Appendix B showing two sources of loss in the guarantees of the exact penalized Nash welfare search",
+        "path": "README.md",
+        "prior_credit": "Georgios Amanatidis, Anna Korfiati, Spyridon Matiatos and Alexandros A. Voudouris prove the result as Proposition B.1 of the selected edition with two families of two-agent instances, one for untouched bundles when the penalty is at most the balancing value and one for touched bundles when it is at least that value, and refer to these examples in Section 6. The guarantee shown to be tight is Theorem 3.4 of the edition, and the completion step is the envy-cycle elimination algorithm of Richard J. Lipton, Evangelos Markakis, Elchanan Mossel and Amin Saberi.",
+        "revision": "20de43b67d0567e45312b6474bd8747bc8d3a22f",
+        "sha256": "5192ffcbc1f730e03626695a45377da129a1336c1f4f2be6e12bbf1efc2671bb"
+      },
+      "state": "ready",
+      "target_digest": "29a6501e71caa8ff0cfd8b8841e802a5a9d8fe20fdc1fc0af6dfb6b34e1a47b4"
     }
   }
 }
