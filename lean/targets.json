@@ -9,5 +9,36 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-082522-9CBC-ExactPenalizedNashWelfareSearchGuaranteeIsTight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "29a6501e71caa8ff0cfd8b8841e802a5a9d8fe20fdc1fc0af6dfb6b34e1a47b4",
+      "source": {
+        "revision": "20de43b67d0567e45312b6474bd8747bc8d3a22f",
+        "path": "README.md",
+        "sha256": "5192ffcbc1f730e03626695a45377da129a1336c1f4f2be6e12bbf1efc2671bb",
+        "authors": [
+          "Georgios Amanatidis",
+          "Anna Korfiati",
+          "Spyridon Matiatos",
+          "Alexandros A. Voudouris"
+        ],
+        "locator": "Page 24, Section 6, Conclusion, third paragraph, fourth sentence, examples of Appendix B showing two sources of loss in the guarantees of the exact penalized Nash welfare search",
+        "prior_credit": "Georgios Amanatidis, Anna Korfiati, Spyridon Matiatos and Alexandros A. Voudouris prove the result as Proposition B.1 of the selected edition with two families of two-agent instances, one for untouched bundles when the penalty is at most the balancing value and one for touched bundles when it is at least that value, and refer to these examples in Section 6. The guarantee shown to be tight is Theorem 3.4 of the edition, and the completion step is the envy-cycle elimination algorithm of Richard J. Lipton, Evangelos Markakis, Elchanan Mossel and Amin Saberi."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every penalty $\\gamma$ with $1<\\gamma\\le\\varphi=(1+\\sqrt5)/2$, every integer $k\\ge 1$ and every $\\alpha>g_k(\\gamma)$, where $g_k(\\gamma)=\\min\\{1/\\gamma,\\,k(\\gamma-1)/(k-(k-1)\\gamma)\\}$ is the guarantee of Theorem 3.4 and the second term is omitted when $\\gamma>(k+1)/k$, there exist an instance with two agents and nonnegative additive valuations and an execution of the exact penalized Nash welfare search (Algorithm 2) with penalty $\\gamma$, starting from a singleton allocation of maximum Nash welfare, whose output allocation is not $\\alpha$-EF$k$X.",
+          "title": "Tightness of the guarantee of the exact penalized Nash welfare search for envy-freeness up to any number of goods",
+          "value": "The result shows that the analysis of the exact penalized Nash welfare search in Theorem 3.4 cannot be improved for any penalty, since untouched bundles limit the guarantee up to the balancing penalty and touched bundles limit it beyond. The balancing penalty is therefore the best choice for this algorithm, and the conclusion of the edition points to a stronger bound for touched bundles as the way to improve it. A disproof would contradict Proposition B.1 of the edition."
+        },
+        "zh": {
+          "statement": "对每个满足 $1<\\gamma\\le\\varphi=(1+\\sqrt5)/2$ 的惩罚参数 $\\gamma$、每个整数 $k\\ge 1$ 以及每个 $\\alpha>g_k(\\gamma)$，其中 $g_k(\\gamma)=\\min\\{1/\\gamma,\\,k(\\gamma-1)/(k-(k-1)\\gamma)\\}$ 是定理 3.4 的保证，当 $\\gamma>(k+1)/k$ 时省略第二项，都存在一个由两个参与者与非负可加估值构成的实例，以及惩罚参数为 $\\gamma$ 的精确惩罚纳什福利搜索（算法 2）的一次执行，它从一个纳什福利最大的单物品分配出发，输出的分配不满足 $\\alpha$-EF$k$X。",
+          "title": "精确惩罚纳什福利搜索对去掉任意若干物品无嫉妒的保证的紧性",
+          "value": "该结果表明定理 3.4 对精确惩罚纳什福利搜索的分析对任何惩罚参数都无法改进：在平衡值以下由未被触及的份额限制保证，在其以上由被触及的份额限制保证。因此平衡值是该算法的最佳惩罚参数，而该版本的结论指出改进的方向是对被触及份额给出更强的界。否证将与该版本的命题 B.1 相矛盾。"
+        }
+      }
+    }
+  }
 }
